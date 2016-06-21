@@ -7,7 +7,7 @@ This is a column-major matrix class which does all matrix operations on device
 > **MatrixD( m, n, elements=undefined )**
 
 **m** -- Number `<uint32>` of rows.   
-**n** -- Number `<uint32>` of columns. 
+**n** -- Number `<uint32>` of columns.   
 **elements** -- If undefined, it will create and assigned with uninitialized device memory which size is m x n x sizeof(`<float32>`) in bytes. And elements also can be a m x n-length `<Float32Array>` with pre-initialized value in column-major, it will do the same "create device memory" thing before copy the value to the internal `<DeviceFloat32Array>` maintained by `<MatrixD>`.
 
 ##Properties
