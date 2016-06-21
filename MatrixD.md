@@ -32,7 +32,7 @@ Although device memory will be freed after destruction of `<MatrixD>` object, it
 
 Copy value from v's device memory to this device memory
 - - - 
-> **copyFrom( n, array )**
+> **copyFrom( n, array )** *Maybe changed soon*
 
 **n** -- Number `<uint32>` of first n-elements in **elements** ( column by column ), 0 < n <  **numRow** * **numCol** and 0 < n < array.length.  
 **array** -- `<Float32Array>` which contains values for `<MatrixD>` to copy from.  
@@ -40,7 +40,7 @@ Copy value from v's device memory to this device memory
 
 Copy first n elements value from host memory to this device memory.
 - - - 
-> **copyTo( n, array )**
+> **copyTo( n, array )** *Maybe changed soon*
 
 **n** -- Number `<uint32>` of first n-elements in **elements** ( column by column ), 0 < n <  **numRow** * **numCol** and 0 < n < array.length.  
 **array** -- `<Float32Array>` which has enough space for `<MatrixD>` to copy to.  
