@@ -11,7 +11,8 @@ This is a vector class which does all vector operations on device
 
 ##Properties
 
-**length** -- Number `<uint32>` of dimension / Number of elements. 
+**length** -- Number `<uint32>` of dimension / Number of elements.
+
 **elements** -- `<DeviceFloat32Array>` which maintains elements' value on device memory.
 
 ##Methods
@@ -24,7 +25,7 @@ Although device memory will be freed after destruction of `<VectorD>` object, it
 - - - 
 > **copy( v )**
 
-**v** -- Another `<VectorD>` object of same dimensions.
+**v** -- Another `<VectorD>` object of same dimensions.  
 **return** -- this
 
 Copy value from v's device memory to this device memory
