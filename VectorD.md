@@ -80,6 +80,8 @@ vd = vd * s
 
 matd(m x n) = vAd(m) * vBd^T(n) ( Suppose vector is laied in column )
 
+> **setZero()**
 
+**return** -- this 
 
-
+All elements are set to 0
