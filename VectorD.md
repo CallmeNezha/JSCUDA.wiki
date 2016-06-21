@@ -15,20 +15,20 @@ This is a vector class which does all vector operations on device
 **elements** -- `<DeviceFloat32Array>` which maintains elements' value on device memory.
 
 ##Methods
-
+- - - 
 > **destroy()**
 
 **return** -- undefined
 
 Although device memory will be freed after destruction of `<VectorD>` object, it is recommanded to destroy explicitly for better control and performance.
-
+- - - 
 > **copy( v )**
 
 **v** -- Another `<VectorD>` object of same dimensions.
 **return** -- this
 
 Copy value from v's device memory to this device memory
-
+- - - 
 > **copyFrom( n, array )**
 
 **n** -- Number `<uint32>` of first n-dimensions, 0 < n < this.length and 0 < n < array.length.
@@ -36,7 +36,7 @@ Copy value from v's device memory to this device memory
 **return** -- this
 
 Copy first n elements value from host memory to this device memory.
-
+- - - 
 > **copyTo( n, array )**
 
 **n** -- Number `<uint32>` of first n-dimensions, 0 < n < this.length and 0 < n < array.length.
@@ -44,34 +44,34 @@ Copy first n elements value from host memory to this device memory.
 **return** -- this
 
 Contrast to method **copyFrom**
-
+- - - 
 > **add( v )**
 
 **v** -- Another `<VectorD>` object of same dimensions.
 **return** -- this
 
 vAd = vAd + vBd. ( Prefix 'v' stands for vector, suffix 'd' stands for device )
-
+- - - 
 > **dot( v )**
 
 **v** -- Another `<VectorD>` object of same dimensions.
 **return** -- Value `<Number>` of dot product
-
+- - - 
 > **norm()**
 
 **return** -- Value `<Number>` of Euclidean Norm
-
+- - - 
 > **normSq()**
 
 **return** -- Value `<Number>` of Square Euclidean Norm ( norm * norm )
-
+- - - 
 > **multiplyScalar( s )**
 
 **s** -- Scalar `<Number>` multiply every element.
 **return** -- this
 
 vd = vd * s
-
+- - - 
 > **tensor( v, m )**
 
 **v** -- Another `<VectorD>` object of n dimensions.
