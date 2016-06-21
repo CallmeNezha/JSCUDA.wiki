@@ -79,7 +79,7 @@ vd = vd * s
 **return** -- **m** `<MatrixD>`
 
 matd(m x n) = vAd(m) * vBd^T(n) ( Suppose vector is laied in column )
-
+- - - 
 > **setZero()**
 
 **return** -- this 
