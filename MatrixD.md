@@ -30,7 +30,7 @@ Although device memory will be freed after destruction of `<MatrixD>` object, it
 **m** -- Another `<MatrixD>` object of same dimensions.  
 **return** -- this
 
-Copy value from v's device memory to this device memory
+Copy value from m's device memory to this device memory
 - - - 
 > **copyFrom( n, array )** *Maybe changed soon*
 
