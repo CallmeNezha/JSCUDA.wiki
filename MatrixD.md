@@ -2,7 +2,30 @@
 This is a column-major matrix class which does all matrix operations on device
 
 ##Example
+Coffeescript:
+```coffeescript
+JC = require( "JC.js" )
+JC.cudaDeviceInit()
 
+len = 100
+v1h = new Float32Array( ( Math.random() for num in [0...len * len] ) )
+matAd = new JC.MatrixD( len, len, v1h ) # Direct assign value to device memory
+matAd.multiplyScalar( Math.random() )
+
+v2h = new Float32Array( ( Math.random() for num in [0...len] ) )
+vBd = new JC.VectorD( v2h.length, v2h )
+vCd = new JC.VectorD( len )
+matAd.T().multiplyVector( vBd, vCd )
+
+matBd = new JC.MatrixD( len, len ).copy( matAd )
+matCd = new JC.MatrixD( len, len ) # Reserve device memory for output
+matAd.multiplyMatrix( matBd.T(), matCd )
+
+# Device -> Host
+gpuResult = new Float32Array( len * len ) # Reserve host memory for output
+matCd.copyTo( matCd.numCol * matCd.numRow, gpuResult  )
+console.log( matCd = matAd * matBd^T == #{ gpuResult } )
+```
 ##Constructor
 > **MatrixD( m, n, elements=undefined )**
 
@@ -87,7 +110,6 @@ mc = ma(^T)  + mb(^T)
 **return** -- this 
 
 All elements are set to 0
-
 
 
 
