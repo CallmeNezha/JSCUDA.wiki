@@ -25,6 +25,8 @@ matAd.multiplyMatrix( matBd.T(), matCd )
 gpuResult = new Float32Array( len * len ) # Reserve host memory for output
 matCd.copyTo( matCd.numCol * matCd.numRow, gpuResult  )
 console.log( matCd = matAd * matBd^T == #{ gpuResult } )
+
+JC.cudaDeviceReset()
 ```
 ##Constructor
 > **MatrixD( m, n, elements=undefined )**
