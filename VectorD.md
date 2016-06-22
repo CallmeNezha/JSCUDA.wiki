@@ -2,7 +2,32 @@
 This is a vector class which does all vector operations on device
 
 ##Example
+Coffeescript:
+```coffeescript
+JC = require( "JC.js" )
+JC.cudaDeviceInit()
 
+len = 100
+v1h = new Float32Array( ( Math.random() for num in [0...len] ) )
+v2h = new Float32Array( ( Math.random() for num in [0...len] ) )
+
+vAd = new JC.VectorD( v1h.length, v1h ) # Direct assign value to device memory
+vBd = new JC.VectorD( len )    # Reserve device memory
+# Device -> Host
+vBd.copyFrom( len, v2h ) # Copy value to device memory
+vAd.add( vBd ).multiplyScalar( 5 )
+result = vAd.dot( vBd )
+console.log( Dot(5*(vAd + vBd), vBd) == #{ result } )
+console.log( Euclidean Norm vAd == #{ vAd.norm() } )
+
+gpuResult = new Float32Array( v1h.length * v2h.length ) # Reserve host memory for output
+matd = new JC.MatrixD( v1h.length, v2h.length ) # Reserve device memory
+vAd.tensor( vBd, matd )
+matd.copyTo( matd.numCol * matd.numRow, gpuResult )
+console.log( Tensor product result == #{ gpuResult } )
+
+JC.cudaDeviceReset()
+```
 ##Constructor
 > **VectorD( n, elements=undefined )**
 
